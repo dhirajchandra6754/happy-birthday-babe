@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2. Make a Wish!</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cake-container {
+            margin-top: 50px;
+            position: relative;
+            display: inline-block;
+        }
+        .candle-flame {
+            width: 10px;
+            height: 30px;
+            background: linear-gradient(yellow, orange, red);
+            border-radius: 50%;
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px yellow, 0 0 20px orange;
+            transition: opacity 0.5s;
+        }
+        .cake {
+            width: 250px;
+            height: 150px;
+            background-color: #f7a0b5; 
+            border-radius: 10px;
+            border-bottom: 20px solid #d45e7f;
+            cursor: pointer;
+            position: relative;
+        }
+        .icing {
+            background-color: white;
+            height: 40px;
+            border-radius: 10px 10px 0 0;
+            border: 5px solid #ff69b4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Time to Make a Wish!</h1>
+        <p>Before you move on, make a wish and **click on the cake** to blow out the candle!</p>
+        
+        <div class="cake-container" id="blowableCake">
+            <div class="candle-flame" id="flame"></div>
+            <div class="cake">
+                <div class="icing"></div>
+            </div>
+        </div>
+        
+        <nav style="margin-top: 30px;">
+            <a href="index.html">← Back</a>
+            <a id="nextLink" href="#" style="opacity: 0; pointer-events: none;">Next Clue: Your Wishes →</a>
+        </nav>
+    </div>
+
+    <script>
+        const cake = document.getElementById('blowableCake');
+        const flame = document.getElementById('flame');
+        const nextLink = document.getElementById('nextLink');
+        const container = document.querySelector('.container');
+        const colors = ['#ffc0cb', '#ff69b4', '#ffeeaa', '#ccffcc'];
+
+        function createConfetti(num) {
+            for (let i = 0; i < num; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti-piece');
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                confetti.style.setProperty('--x', `${Math.random() * 500 - 250}px`);
+                confetti.style.setProperty('--y', `${Math.random() * -600 - 100}px`);
+                confetti.style.setProperty('--r', `${Math.random() * 360}deg`);
+                
+                // Start near the cake top
+                confetti.style.top = `${cake.offsetTop + container.offsetTop}px`;
+                confetti.style.left = `${cake.offsetLeft + container.offsetLeft + cake.offsetWidth / 2}px`;
+                
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 2000);
+            }
+        }
+
+        cake.addEventListener('click', () => {
+            if (flame.style.opacity !== '0') {
+                flame.style.opacity = '0'; 
+                createConfetti(50); 
+                
+                nextLink.href = 'wishes.html';
+                nextLink.style.opacity = '1';
+                nextLink.style.pointerEvents = 'auto';
+                
+                alert("Wish granted! Now, see what your wish leads to...");
+            }
+        });
+    </script>
+    <script src="heart-animation.js"></script>
+</body>
+</html>

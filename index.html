@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1. Welcome, My Love!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Happy  Birthday Babe!</h1>
+        <h2>Happy Birthday, somu!</h2>
+        <p>I built this little corner of the my heart just for you. Please click the button below to start the music and the journey!</p>
+
+        <button id="playMusicButton" style="padding: 15px 30px; font-size: 1.2em; background-color: #ff69b4; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Start Music and Adventure!
+        </button>
+
+        <nav id="navigation" style="margin-top: 30px; display: none;">
+            <a href="cake.html">Next Clue: The Cake! →</a>
+        </nav>
+    </div>
+
+    <audio id="bdayMusic" src="babe.mp3" loop></audio>
+
+    <script>
+        document.getElementById('playMusicButton').onclick = function() {
+            const audio = document.getElementById('bdayMusic');
+            audio.play().then(() => {
+                document.getElementById('playMusicButton').style.display = 'none';
+                document.getElementById('navigation').style.display = 'block';
+            }).catch(error => {
+                console.log("Autoplay blocked. Showing link.");
+                document.getElementById('playMusicButton').innerText = 'Music started (click next)';
+                document.getElementById('navigation').style.display = 'block';
+            });
+        };
+    </script>
+    <script src="heart-animation.js"></script>
+</body>
+</html>

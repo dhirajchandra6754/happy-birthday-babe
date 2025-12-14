@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4. Our Beautiful Memories</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>A Collection of Our Best Moments</h1>
+        <p>Hover over the pictures to read a note about each memory!</p>
+
+        <div class="photo-grid">
+            
+            <div class="photo-frame" style="--i: 1;">
+                <img src="photo.1.jpg" alt="Our first adventure">
+                <span class="photo-caption">The day our adventure truly began. I'll never forget this moment.</span>
+            </div>
+            
+            <div class="photo-frame" style="--i: 2;">
+                <img src="photo.2.jpg" alt="Our favorite date night">
+                <span class="photo-caption">Our favorite spot! This is where we always feel like the only people in the world.</span>
+            </div>
+            
+            <div class="photo-frame" style="--i: 3;">
+                <img src="photo.3.jpg" alt="That silly day we laughed so hard">
+                <span class="photo-caption">I still laugh thinking about this! Your smile is the best thing in my life.</span>
+            </div>
+            
+            <div class="photo-frame" style="--i: 4;">
+                <img src="photo.4.jpg" alt="Just us, being happy">
+                <span class="photo-caption">A simple, perfect, happy day. Just us.</span>
+            </div>
+              <div class="photo-frame" style="--i: 2;">
+                <img src="photo.5.jpg" alt="Our favorite date night">
+                <span class="photo-caption">You are my favorite thought every morning and my last prayer every night. Loving you makes my life softer, happier, and more beautiful every single day.</span>
+            </div>
+            
+            <div class="photo-frame" style="--i: 3;">
+                <img src="photo.6.jpg" alt="That silly day we laughed so hard">
+                <span class="photo-caption"> Every smile of yours feels like a small miracle. You turn ordinary moments into memories and make my heart feel safe, warm, and deeply loved.</span>
+            </div>
+            
+            <div class="photo-frame" style="--i: 4;">
+                <img src="photo.8.jpg" alt="Just us, being happy">
+                <span class="photo-caption">With you, love feels calm and exciting at the same time. Thank you for being my peace, my joy, and my sweetest habit.</span>
+            </div>
+              <div class="photo-frame" style="--i: 2;">
+                <img src="photo.7.jpg" alt="Our favorite date night">
+                <span class="photo-caption">I never believed in destiny until you walked into my life. Now I believe some hearts are meant to find each other.</span>
+            </div>
+            
+            <div class="photo-frame" style="--i: 3;">
+                <img src="photo.9.jpg" alt="That silly day we laughed so hard">
+                <span class="photo-caption">Your love gives my life meaning. In your arms, I find comfort, strength, and a happiness I never knew I was missing.</span>
+            </div>
+            
+            <div class="photo-frame" style="--i: 4;">
+                <img src="photo.10.jpg" alt="Just us, being happy">
+                <span class="photo-caption">No matter how busy life gets, my heart always finds its way back to you. You are my constant, my comfort, my forever.</span>
+            </div>
+              <div class="photo-frame" style="--i: 2;">
+                <img src="photo.11.jpg" alt="Our favorite date night">
+                <span class="photo-caption">Loving you feels natural, like breathing. You make my world brighter, my heart lighter, and my soul deeply content.</span>
+            </div>
+            
+            <div class="photo-frame" style="--i: 3;">
+                <img src="photo.12.jpg" alt="That silly day we laughed so hard">
+                <span class="photo-caption">Every moment spent with you feels precious. I promise to cherish you, respect you, and love you more with each passing day.</span>
+            </div>
+            
+            <div class="photo-frame" style="--i: 4;">
+                <img src="photo.13.jpg" alt="Just us, being happy">
+                <span class="photo-caption">You are the reason my bad days feel manageable and my good days feel perfect. Life is better simply because you exist.</span>
+            </div>
+             </div>
+
+        <nav style="margin-top: 30px;">
+            <a href="wishes.html">← Back to Message</a>
+            <a id="secretClue" href="#">Final Clue: The Secret! (Locked)</a>
+        </nav>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const secretLink = document.getElementById('secretClue');
+            
+            secretLink.addEventListener('click', (e) => {
+                e.preventDefault(); 
+                
+                // CODE: 0311 (March 11th)
+                const answer = prompt("To unlock the final message, enter our special 4-digit number:");
+                
+                if (answer && answer.trim() === "0311") { 
+                    window.location.href = 'secret.html';
+                } else {
+                    alert("Incorrect code. Try another special number we share!");
+                }
+            });
+        });
+    </script>
+    <script src="heart-animation.js"></script>
+</body>
+</html>

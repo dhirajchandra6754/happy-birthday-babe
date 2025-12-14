@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3. Your Wishes & My Words</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #typing-area {
+            text-align: left;
+            white-space: pre-wrap; 
+            border-right: 3px solid var(--primary-color);
+            padding-right: 5px;
+            animation: blink-caret 0.75s step-end infinite;
+            min-height: 200px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--primary-color); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My Heartfelt Message to You</h1>
+        <p>Watch as my true feelings are revealed...</p>
+
+        <div id="typing-area"></div>
+
+        <nav style="margin-top: 30px;">
+            <a href="cake.html">← Back to Cake</a>
+            <a id="nextLink" href="memories.html" style="opacity: 0;">Next Clue: Our Memories →</a>
+        </nav>
+    </div>
+
+    <script>
+        // --- YOUR FINAL, LOVELY MESSAGE IS HERE! ---
+        const text = `My Dearest Babe, my everything, 🥰🎂💖
+
+Happy Birthday! 🥳🥂🎉
+
+As I sit here, trying to find the perfect words to capture what you mean to me, I realize they don't exist. Words feel too small, too ordinary for the extraordinary light you bring into my world. ✨🌟
+
+You are more than just my partner; you are the reason my life feels full. You are the warmth on a cold day, the laughter that chases away my stress, and the quiet comfort I always come home to. 🏡🗝️❤️
+
+I look back at all the small  memories we’ve made—the silly moments together , the peace we find during calls and khatarnak ladai 🎬🍿 Every one of them is precious because you are in it. 📸💫🔒
+
+Thank you for your kindness, your grace, your unwavering support, and for reminding me every single day what true happiness looks like. You make me want to be a better person. 🌱🌹
+
+I hope this little website made you smile, sorry i cant'nt be their with you right now but i always be in your side  🎁💐 
+even ordinary moments feel special. Holding your hand feels like holding my whole world. No matter how tough life gets, I promise to stand by you, care for you, and love you with all my heart. You are not just my girlfriend — you are my happiness, my comfort, and my forever.
+
+I love you more than words can ever explain ❤️
+
+May your year ahead be filled with all the joy, love, and light you deserve. May all your wishes come true! 🙏
+
+I love you, deeply and completely, and I always will. Always and forever. ♾️💍❤️
+
+All my love,
+Your 2 tang wala gadha 😘`;
+        // ---------------------------------------------
+        
+        let i = 0;
+        const speed = 50; 
+        const typingArea = document.getElementById("typing-area");
+        const nextLink = document.getElementById("nextLink");
+
+        function typeWriter() {
+            if (i < text.length) {
+                // The replace(/\n/g, '<br>') correctly handles the line breaks you added.
+                typingArea.innerHTML += text.charAt(i).replace(/\n/g, '<br>');
+                i++;
+                setTimeout(typeWriter, speed);
+            } else {
+                typingArea.style.borderRight = 'none'; // Stop the blinking cursor
+                nextLink.style.opacity = '1'; // Show the next link
+            }
+        }
+        typeWriter();
+    </script>
+    <script src="heart-animation.js"></script>
+</body>
+</html>
